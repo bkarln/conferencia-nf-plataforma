@@ -48,3 +48,64 @@ body {
     linear-gradient(90deg, oklch(90% 0.015 240) 1px, transparent 1px);
   background-size: 28px 28px;
 }
+
+.dossier-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid oklch(86% 0.02 240);
+  background: oklch(97.5% 0.008 240 / 0.96);
+  backdrop-filter: blur(10px);
+}
+
+.dossier-tabs-scroll {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.3rem;
+  overflow-x: auto;
+  padding: 0.7rem 1rem 0;
+  scrollbar-width: thin;
+}
+
+.dossier-tab {
+  flex: 0 0 auto;
+  border: 1px solid oklch(84% 0.02 240);
+  border-bottom: 0;
+  border-radius: 0.65rem 0.65rem 0 0;
+  background: oklch(94.5% 0.012 240);
+  padding: 0.48rem 0.85rem 0.42rem;
+  color: oklch(38% 0.03 245);
+  font-size: 0.875rem;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.dossier-tab:hover {
+  background: oklch(96.5% 0.01 240);
+  color: oklch(24% 0.03 245);
+}
+
+.dossier-tab-active {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -1px;
+  border-color: oklch(82% 0.02 240);
+  background: oklch(99.2% 0.004 240);
+  padding-top: 0.62rem;
+  color: oklch(28% 0.04 245);
+  font-weight: 600;
+}
+
+.dossier-sheet {
+  background: oklch(99.2% 0.004 240);
+  border-inline: 1px solid oklch(90% 0.016 240);
+  box-shadow: 0 18px 40px oklch(40% 0.03 245 / 0.06);
+}
+
+@media (max-width: 720px) {
+  .dossier-tabs-scroll {
+    justify-content: flex-start;
+  }
+}
