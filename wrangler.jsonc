@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "conferencia-nf-plataforma",
+  "main": "./worker/index.js",
   "compatibility_date": "2026-12-30",
   "workers_dev": true,
   "preview_urls": true,
@@ -10,8 +11,14 @@
       "enabled": true
     }
   },
+  "vars": {
+    "TURNSTILE_SITEKEY": "0x4AAAAAAHJoaqDtC6Cb0UMN",
+    "TURNSTILE_HOSTNAMES": "conferencia-nf-plataforma.karolaine-b.workers.dev"
+  },
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
   }
 }

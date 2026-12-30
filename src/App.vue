@@ -19,6 +19,16 @@ watch(
     <div class="drawer">
       <input id="nav-drawer" type="checkbox" class="drawer-toggle" />
       <div class="drawer-content flex min-h-screen flex-col">
+        <div class="bg-neutral text-neutral-content">
+          <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
+            <img src="/logos/sabesp.png" alt="Sabesp" class="h-12 w-12 object-contain" />
+            <p class="hidden text-center text-xs sm:block">
+              Desafio Vybrant para a vaga Sabesp de Especialista em Plataforma de IA
+            </p>
+            <img src="/logos/vybrant.png" alt="Vybrant" class="h-8 w-auto object-contain sm:h-9" />
+          </div>
+        </div>
+
         <header class="sticky top-0 z-30 border-b border-base-300 bg-base-100/90 backdrop-blur">
           <div class="navbar mx-auto max-w-7xl px-4">
             <div class="navbar-start gap-2">
@@ -53,9 +63,15 @@ watch(
         </main>
 
         <footer class="border-t border-base-300 bg-base-100">
-          <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-sm text-base-content/70 sm:flex-row sm:items-center sm:justify-between">
-            <p>Proposta técnica para conferência de notas fiscais de serviço.</p>
-            <p>Anexos 1 a 5 são hipótese de trabalho. Números oficiais vêm do enunciado.</p>
+          <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 text-sm text-base-content/70">
+            <div class="flex items-center justify-between gap-4 rounded-box bg-neutral px-4 py-3">
+              <img src="/logos/sabesp.png" alt="Sabesp" class="h-10 w-10 object-contain" />
+              <img src="/logos/vybrant.png" alt="Vybrant" class="h-7 w-auto object-contain" />
+            </div>
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <p>Proposta técnica para conferência de notas fiscais de serviço.</p>
+              <p>Desafio Vybrant · vaga Sabesp. Anexos 1 a 5 são hipótese de trabalho.</p>
+            </div>
           </div>
         </footer>
       </div>
