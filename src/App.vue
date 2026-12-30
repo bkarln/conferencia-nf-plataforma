@@ -1,5 +1,4 @@
 <script setup>
-import { nextTick, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { nav } from './data/case'
 
@@ -8,19 +7,6 @@ const route = useRoute()
 function isCurrent(path) {
   return route.path === path
 }
-
-watch(
-  () => route.path,
-  async () => {
-    await nextTick()
-    document.querySelector('.dossier-tab-active')?.scrollIntoView({
-      inline: 'center',
-      block: 'nearest',
-      behavior: 'smooth',
-    })
-  },
-  { immediate: true },
-)
 </script>
 
 <template>
@@ -35,7 +21,7 @@ watch(
     </div>
 
     <nav class="dossier-tabs" aria-label="Seções do dossiê">
-      <div class="dossier-tabs-scroll" role="tablist">
+      <div class="dossier-tabs-list" role="tablist">
         <RouterLink
           v-for="item in nav"
           :key="item.to"
