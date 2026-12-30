@@ -7,7 +7,7 @@ import { blockers, context } from '../data/case'
     <div class="hero rounded-box bg-primary text-primary-content">
       <div class="hero-content w-full flex-col items-start gap-6 px-6 py-10 lg:flex-row lg:items-end lg:justify-between">
         <div class="max-w-3xl space-y-4">
-          <div class="badge badge-secondary">Decisão de produção</div>
+          <div class="badge badge-secondary">Desafio Vybrant · vaga Sabesp</div>
           <h1 class="text-3xl font-semibold leading-tight sm:text-5xl">
             Produção assistida em 30 dias. Autonomia de gravação fica bloqueada.
           </h1>
