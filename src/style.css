@@ -58,20 +58,20 @@ body {
   backdrop-filter: blur(10px);
 }
 
-.dossier-tabs-scroll {
+.dossier-tabs-list {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: center;
-  gap: 0.3rem;
-  overflow-x: auto;
+  gap: 0.3rem 0.3rem;
+  overflow: visible;
   padding: 0.7rem 1rem 0;
-  scrollbar-width: thin;
 }
 
 .dossier-tab {
   flex: 0 0 auto;
   border: 1px solid oklch(84% 0.02 240);
-  border-bottom: 0;
+  border-bottom: 1px solid oklch(84% 0.02 240);
   border-radius: 0.65rem 0.65rem 0 0;
   background: oklch(94.5% 0.012 240);
   padding: 0.48rem 0.85rem 0.42rem;
@@ -92,6 +92,7 @@ body {
   z-index: 1;
   margin-bottom: -1px;
   border-color: oklch(82% 0.02 240);
+  border-bottom-color: oklch(99.2% 0.004 240);
   background: oklch(99.2% 0.004 240);
   padding-top: 0.62rem;
   color: oklch(28% 0.04 245);
@@ -105,7 +106,12 @@ body {
 }
 
 @media (max-width: 720px) {
-  .dossier-tabs-scroll {
-    justify-content: flex-start;
+  .dossier-tabs-list {
+    justify-content: center;
+    padding-inline: 0.6rem;
+  }
+
+  .dossier-tab {
+    padding-inline: 0.7rem;
   }
 }
