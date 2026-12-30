@@ -89,9 +89,10 @@ function gateResponse(env, url, nonce) {
       :root { color-scheme: light; }
       body { margin: 0; min-height: 100vh; font-family: ui-sans-serif, system-ui, sans-serif; background: #f4f7fa; color: #16324a; }
       main { max-width: 560px; margin: 0 auto; padding: 32px 20px; }
-      .brand { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #050505; border-radius: 18px; padding: 16px 18px; }
+      .brand { display: flex; align-items: center; justify-content: center; gap: 12px; background: transparent; padding: 8px 0; }
       .brand img { display: block; height: 42px; width: auto; }
       .brand img.sabesp { height: 56px; }
+      .brand span { color: #7b8b99; font-size: 1.25rem; }
       h1 { font-size: 1.7rem; margin: 28px 0 8px; }
       p { line-height: 1.5; color: #3d5568; }
       .card { background: white; border: 1px solid #d7e1ea; border-radius: 18px; padding: 20px; margin-top: 20px; }
@@ -103,8 +104,9 @@ function gateResponse(env, url, nonce) {
   <body>
     <main>
       <div class="brand">
-        <img class="sabesp" src="/logos/sabesp.png" alt="Sabesp" />
         <img src="/logos/vybrant.png" alt="Vybrant" />
+        <span aria-hidden="true">|</span>
+        <img class="sabesp" src="/logos/sabesp.png" alt="Sabesp" />
       </div>
       <h1>Confirme que você é uma pessoa</h1>
       <p>Este link apresenta o desafio da Vybrant para a vaga de Especialista em Plataforma de IA da Sabesp. O acesso pede a verificação Turnstile da Cloudflare.</p>
@@ -118,13 +120,16 @@ function gateResponse(env, url, nonce) {
       const next = ${JSON.stringify(next)};
       const button = document.getElementById('enter');
       const error = document.getElementById('error');
+      let verifying = false;
       const timer = setInterval(() => {
+        if (verifying) return;
         const token = document.querySelector('[name="cf-turnstile-response"]')?.value;
         button.disabled = !token;
       }, 300);
       button.addEventListener('click', async () => {
         const token = document.querySelector('[name="cf-turnstile-response"]')?.value;
-        if (!token) return;
+        if (!token || verifying) return;
+        verifying = true;
         button.disabled = true;
         error.textContent = '';
         try {
@@ -138,6 +143,7 @@ function gateResponse(env, url, nonce) {
           clearInterval(timer);
           location.replace(data.next || '/');
         } catch {
+          verifying = false;
           error.textContent = 'Não foi possível validar o acesso. Tente de novo.';
           if (window.turnstile) window.turnstile.reset();
           button.disabled = true;
