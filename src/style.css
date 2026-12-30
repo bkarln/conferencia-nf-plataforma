@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: plataforma --default;
+}
+@plugin "daisyui/theme" {
+  name: "plataforma";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: oklch(98.5% 0.006 240);
+  --color-base-200: oklch(95.5% 0.012 240);
+  --color-base-300: oklch(90% 0.018 240);
+  --color-base-content: oklch(24% 0.03 245);
+  --color-primary: oklch(38% 0.08 245);
+  --color-primary-content: oklch(98% 0.01 240);
+  --color-secondary: oklch(52% 0.09 175);
+  --color-secondary-content: oklch(98% 0.01 175);
+  --color-accent: oklch(72% 0.12 75);
+  --color-accent-content: oklch(24% 0.04 75);
+  --color-neutral: oklch(28% 0.03 245);
+  --color-neutral-content: oklch(97% 0.01 240);
+  --color-info: oklch(58% 0.1 230);
+  --color-success: oklch(55% 0.11 160);
+  --color-warning: oklch(75% 0.13 75);
+  --color-error: oklch(55% 0.18 25);
+  --radius-selector: 0.6rem;
+  --radius-field: 0.45rem;
+  --radius-box: 0.9rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, oklch(94% 0.02 230), transparent 32%),
+    oklch(97.5% 0.008 240);
+}
+
+.map-grid {
+  background-image:
+    linear-gradient(oklch(90% 0.015 240) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(90% 0.015 240) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
